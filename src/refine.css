@@ -6,12 +6,7 @@ h1 { text-transform: none; font-size: 1.6rem; letter-spacing: -0.045em; }
 header { border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; padding-bottom: 1rem; }
 
 /* Surfaces: softer, more depth */
-.field, .readout, .age, .mile-feature, .mile-list li, .bento-cell, .cmp-side, .event {
-  border-radius: 20px;
-  backdrop-filter: blur(10px);
-}
-.field, .readout { background-color: color-mix(in srgb, var(--surface) 88%, transparent); }
-.field { padding: 1.75rem; }
+.mile-feature, .mile-list li, .bento-cell, .cmp-side, .event { border-radius: 20px; }
 
 /* Section headings get an accent tick */
 h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; font-weight: 700; margin-bottom: 1.1rem; }
@@ -35,7 +30,88 @@ footer { text-align: center; padding-top: 1.5rem; }
 
 @media (max-width: 640px) {
   h1 { font-size: 1.4rem; }
-  .field { padding: 1.25rem; }
-  .field, .readout, .age { border-radius: 16px; }
   section.block { margin-top: 2.25rem; }
 }
+
+/* ================= Profile strip + live readout (Hallmark redesign) ================= */
+:root { --card: color-mix(in srgb, var(--surface) 92%, transparent); --rule: color-mix(in srgb, var(--line) 80%, transparent); }
+
+.top, .top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+@media (min-width: 56rem) { .top { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
+
+/* One card, three equal cells split by hairlines: name | born | zone */
+.top > .field {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: stretch;
+  padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); overflow: visible;
+}
+.top > .field > .field-row, .top > .field > .tz { padding: 1.15rem 1.4rem 1.3rem; min-width: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.top > .field > .field-row + .field-row, .top > .field > .tz { border-left: 1px solid var(--rule); }
+.top > .field > .field-foot { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding: 0.8rem 1.4rem; }
+
+/* Labels: body face, a step smaller, sentence case */
+.field-row label, .tz label, .cmp-pickers label {
+  font-size: 0.86rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted);
+}
+
+/* Values: borderless, set in mono, a hairline underline that lights up on focus */
+.top .field .text-input, .top .field .picker-trigger {
+  background: transparent; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0;
+  padding: 0.45rem 0 0.55rem; font-size: 1.15rem; font-weight: 600; color: var(--ink);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.top .field .text-input:hover, .top .field .picker-trigger:hover { border-bottom-color: var(--muted); }
+.top .field .text-input:focus-visible, .top .field .picker-trigger:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; border-bottom-color: var(--accent); background: transparent;
+}
+.top .field .picker-trigger .ph { font-weight: 400; }
+.top .field .hint, .top .field .error { font-size: 0.85rem; line-height: 1.45; max-width: none; margin-top: 0.15rem; }
+
+/* Time zone cell: the summary sits on the same line as the other values */
+.top .tz summary { margin: 1.45rem 0 0; padding: 0.45rem 0; color: var(--muted); font-size: 0.95rem; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.3em; }
+.top .tz summary:hover { color: var(--ink); text-decoration-color: var(--accent); }
+.top .tz[open] summary { margin-bottom: 0.2rem; }
+.top .tz[open] label { margin-top: 0.2rem; }
+.top .tz select.text-input { font-size: 1rem; }
+
+@media (max-width: 56rem) {
+  .top > .field { grid-template-columns: minmax(0, 1fr); }
+  .top > .field > .field-row + .field-row, .top > .field > .tz { border-left: 0; border-top: 1px solid var(--rule); }
+  .top .tz summary { margin-top: 0; }
+  .top .field .text-input, .top .field .picker-trigger { font-size: 1rem; }
+  .top > .field > .field-row, .top > .field > .tz { padding: 1rem 1.15rem 1.1rem; }
+}
+
+/* ---------- Live readout: one card, number leads, progress closes ---------- */
+.readout {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 1rem 2rem;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(90% 120% at 100% 50%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%), var(--card);
+  box-shadow: var(--shadow);
+}
+.readout::after { display: none; }
+.hero-text { display: flex; flex-direction: column; min-width: 0; }
+.hero-text .caption {
+  order: -1; display: flex; align-items: center; gap: 0.7rem; margin: 0 0 1rem; font-size: 1rem; font-weight: 500; color: var(--muted);
+}
+.live {
+  margin: 0; padding: 0.2rem 0.7rem 0.2rem 0.55rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0; text-transform: none;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); vertical-align: baseline;
+}
+.hero-text .big { font-size: clamp(2.25rem, 5.6vw, 4.6rem); letter-spacing: -0.055em; line-height: 0.98; margin: 0 0 1.75rem; }
+.hero-text .bar { height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.hero-text .bar i { box-shadow: none; }
+.hero-text .bar-note { margin: 0.9rem 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--muted); max-width: 34rem; }
+.readout.empty .hero-text .big { margin-bottom: 0; }
+
+.orb-hint { text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+
+@media (max-width: 56rem) {
+  .readout { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; border-radius: 20px; }
+  .readout .orb3d { order: -1; max-width: 17rem; margin: 0 auto; }
+  .hero-text .big { margin-bottom: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .top .field .text-input, .top .field .picker-trigger { transition: none; } }
+.top > .field > .tz { grid-column: auto; }
+.readout .orb3d { max-width: 19rem; }
+.readout { padding-block: clamp(1.25rem, 2.5vw, 2rem); }
+@media (max-width: 56rem) { .top > .field > .tz { grid-column: 1 / -1; } .readout .orb3d { max-width: 15rem; } }

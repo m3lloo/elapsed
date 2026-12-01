@@ -465,7 +465,7 @@ export function TimeOrb({ progress, faint }: Props) {
       aria-label="Interactive 3D orb. Drag or use arrow keys to spin it, tap or press Enter to pulse, hold to speed up time."
     >
       <span className={`orb-hint${used ? " gone" : ""}`} aria-hidden="true">
-        <Ic icon={Hand} size={14} /> Drag to spin · tap to pulse · hold to warp
+        <Ic icon={Hand} size={14} /> Drag to spin, tap to pulse, hold to warp
       </span>
     </div>
   );
