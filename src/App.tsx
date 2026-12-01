@@ -222,7 +222,7 @@ export default function App() {
       <p className="muted small">
         {denied
           ? "Notifications are blocked in your browser settings."
-          : "Alerts fire while Elapsed is open in a tab or installed window, and catch up on anything reached since you last opened it."}
+          : "Alerts fire while elapsed is open in a tab or installed window, and catch up on anything reached since you last opened it."}
       </p>
     </div>
   );
@@ -240,7 +240,7 @@ export default function App() {
           <div className="brand">
             <span className="logo"><Ic icon={Hourglass} size={18} /></span>
             <div>
-              <h1>Elapsed</h1>
+              <h1>elapsed</h1>
               <p className="tagline">Your life, counted live</p>
             </div>
           </div>
@@ -299,7 +299,7 @@ export default function App() {
           {ios && iosTip && (
             <motion.div className="banner" role="status" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}>
               <p>
-                To install Elapsed, tap <Ic icon={Share} size={16} className="inline-ic" /> <strong>Share</strong> in Safari, then <strong>Add to Home Screen</strong>.
+                To install elapsed, tap <Ic icon={Share} size={16} className="inline-ic" /> <strong>Share</strong> in Safari, then <strong>Add to Home Screen</strong>.
               </p>
               <button type="button" className="icon-btn" aria-label="Close install tip" onClick={() => setIosTip(false)}>
                 <Ic icon={X} />

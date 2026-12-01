@@ -7,7 +7,7 @@ export function downloadIcs(title: string, at: Date, note = "") {
   const body = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Elapsed//EN",
+    "PRODID:-//elapsed//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
     `UID:${stamp(at)}-${Math.random().toString(36).slice(2, 8)}@elapsed`,

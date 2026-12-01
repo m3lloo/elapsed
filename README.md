@@ -1,8 +1,8 @@
-# Elapsed
+# elapsed
 
 > How long you've been alive, counted live.
 
-Elapsed is a private, installable web app that turns a birth date into a living readout: hours alive ticking in real time, your exact age, milestones, a life-in-weeks grid, and fun numbers. Compare two people, and count down (or up) to any event.
+elapsed is a private, installable web app that turns a birth date into a living readout: hours alive ticking in real time, your exact age, milestones, a life-in-weeks grid, and fun numbers. Compare two people, and count down (or up) to any event.
 
 Everything runs in your browser. Nothing is uploaded; data lives in `localStorage` unless you copy a share link.
 

@@ -29,7 +29,7 @@ export function DataTools({ store, onReplace }: { store: Store; onReplace: (s: S
       setMsg("");
     } catch {
       setPending(null);
-      setMsg("That file isn’t an Elapsed backup.");
+      setMsg("That file isn’t an elapsed backup.");
     }
     if (input.current) input.current.value = "";
   };

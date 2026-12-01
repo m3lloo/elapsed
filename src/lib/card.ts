@@ -32,7 +32,7 @@ export async function makeCard(o: { name: string; hours: string; age: string }):
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = tok("--ink");
   ctx.font = '700 40px "Bricolage Grotesque", system-ui, sans-serif';
-  ctx.fillText("Elapsed", pad, pad + 32);
+  ctx.fillText("elapsed", pad, pad + 32);
 
   ctx.fillStyle = tok("--muted");
   ctx.font = '400 34px "Bricolage Grotesque", system-ui, sans-serif';

@@ -39,7 +39,7 @@ export function Milestones({ birth, now, name, footer }: { birth: Date; now: Dat
               <button
                 type="button"
                 className="btn-chip mile-cal"
-                onClick={() => downloadIcs(`${who} reaches ${next.label}`, next.at, `Milestone tracked by Elapsed: ${next.label} alive.`)}
+                onClick={() => downloadIcs(`${who} reaches ${next.label}`, next.at, `Milestone tracked by elapsed: ${next.label} alive.`)}
               >
                 <Ic icon={CalendarPlus} size={16} /> Add to calendar
               </button>

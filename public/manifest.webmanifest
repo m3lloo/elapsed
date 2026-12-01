@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Elapsed",
-  "short_name": "Elapsed",
+  "name": "elapsed",
+  "short_name": "elapsed",
   "description": "How long you've been alive, live.",
   "start_url": "./",
   "scope": "./",

@@ -1,0 +1,41 @@
+/* Refinement layer: loaded last. Tighter rhythm, calmer surfaces, clearer hierarchy. */
+h1 { text-transform: none; font-size: 1.6rem; letter-spacing: -0.045em; }
+.logo { border-radius: 14px; }
+
+.wrap { padding-top: 1.25rem; }
+header { border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; padding-bottom: 1rem; }
+
+/* Surfaces: softer, more depth */
+.field, .readout, .age, .mile-feature, .mile-list li, .bento-cell, .cmp-side, .event {
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+.field, .readout { background-color: color-mix(in srgb, var(--surface) 88%, transparent); }
+.field { padding: 1.75rem; }
+
+/* Section headings get an accent tick */
+h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; font-weight: 700; margin-bottom: 1.1rem; }
+h2::before { content: ""; width: 4px; height: 1.1em; border-radius: 99px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+section.block { margin-top: 3rem; }
+
+/* Big number: more presence */
+.big { letter-spacing: -0.055em; }
+.caption { font-size: 1.05rem; }
+
+/* Age strip: clearer cells */
+.age .stat { padding: 1.25rem 1.1rem 1.1rem; }
+.age .stat dt { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; font-weight: 600; margin-bottom: 0.25rem; }
+
+/* Inputs & buttons */
+input, .picker-trigger { border-radius: 12px; padding: 0.9rem 1rem; }
+.btn-primary, .btn-ghost { border-radius: 12px; padding: 0.65rem 1.15rem; }
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+footer { text-align: center; padding-top: 1.5rem; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.4rem; }
+  .field { padding: 1.25rem; }
+  .field, .readout, .age { border-radius: 16px; }
+  section.block { margin-top: 2.25rem; }
+}
